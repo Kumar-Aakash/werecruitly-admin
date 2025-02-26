@@ -1,0 +1,100 @@
+import './App.css';
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { InfinitySpin } from 'react-loader-spinner';
+import toast, { Toaster } from 'react-hot-toast';
+import Moment from 'react-moment';
+import { Notifications as PushNotifications } from 'react-push-notification';
+import addNotification from 'react-push-notification';
+import LoadingBar from 'react-top-loading-bar'
+import { clearMessage, setMessage } from './app/slices/message';
+import {
+  
+} from "./app/slices/user";
+
+import ProtectedRoute from './app/common/protectedRoute';
+
+
+import Login from "./app/pages/login/login";
+
+
+
+
+Moment.globalFormat = 'MMM D YYYY';
+
+function App() {
+  const dispatch = useDispatch();
+  const { progress } = useSelector((state) => state.loader);
+  const { message, type } = useSelector((state) => state.message);
+  const { isLoggedIn, user: currentUser } = useSelector((state) => state.auth);
+  const [loading, setLoading] = useState(false);
+
+
+  useEffect(() => {
+
+    if (message) {
+      switch (type) {
+        case 'error': toast.error(message);
+          break;
+        case 'success': toast.success(message);
+          break;
+      }
+    }
+
+    return () => {
+      dispatch(clearMessage({}))
+    }
+  }, [message, type])
+
+
+  function showNotification(title, subtitle, message) {
+    return addNotification({
+      title: title,
+      subtitle: subtitle,
+      message: message,
+      theme: 'darkblue',
+      duration: 15000, //optional, default: 5000,
+      backgroundBottom: 'darkgreen',
+      backgroundTop: 'green',
+      native: true // when using native, your OS will handle theming.
+    });
+
+  }
+
+
+
+  return (
+    <>
+      {loading ? (
+        <div
+          style={{
+            width: "100px",
+            margin: "auto",
+          }}
+        >
+          <InfinitySpin
+            visible={true}
+            width="200"
+            color="#4fa94d"
+            ariaLabel="infinity-spin-loading"
+          />
+        </div>
+      ) : (
+        <div>
+          <PushNotifications />
+          <LoadingBar color='#0D6EFD' progress={progress} />
+          <Toaster />
+          <Router>
+            <Routes>
+              <Route path="*" element={<PageNotFound />} />
+              <Route path="/not-found" element={<PageNotFound />} />
+
+            </Routes>
+          </Router>
+
+        </div>)}
+    </>
+  );
+};
+export default App;

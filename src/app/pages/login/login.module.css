@@ -1,0 +1,27 @@
+.login-left-Side {
+   
+    background-color: #F3F8FF !important;
+    background-image: none !important;
+}
+
+.login-role-box {
+    display: flex !important;
+    gap: 15px !important;
+}
+
+.login-shape-animation {
+    position: absolute;
+    left: 29%;
+    top: 40%;
+    animation: animName 5s linear infinite;
+}
+
+@keyframes animName {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
