@@ -6,7 +6,7 @@ import classes from "./pageNotFound.module.css";
 
 
 import Header from '../../components/header/header';
-import Footer from '../../components/footer/footer';
+
 
 
 const PageNotFound = () => {
@@ -115,7 +115,7 @@ const PageNotFound = () => {
                         </div>
                     </section>
                 </div>
-                <Footer />
+               
             </>)}
         </>)
 }

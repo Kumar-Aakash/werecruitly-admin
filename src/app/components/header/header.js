@@ -48,6 +48,12 @@ const Header = () => {
                                 </div>
                                 <div className="offcanvas-body">
 
+                                    {
+                                        (isLoggedIn)
+                                        && (<ul className="navbar-nav justify-content-end flex-grow-1">
+                                            <li className="nav-item"><Link className="nav-link" to={'/dashboard'}>Dashboard</Link></li>
+                                        </ul>)
+                                    }
 
                                 </div>
                             </div>
@@ -55,7 +61,7 @@ const Header = () => {
 
                         {
                             (isLoggedIn) && (<div className="site-action d-none d-md-block">
-                                <ul className="navbar-nav me-auto mb-2 mb-lg-0">                                   
+                                <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                                     <li className="nav-item dropdown">
                                         <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                             <img src="images/administrator.png" width="40" height="40" className="rounded-circle" style={{ border: '3px solid 	#D3D3D3' }} />

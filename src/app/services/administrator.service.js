@@ -24,12 +24,16 @@ const logout = () => {
     secureLocalStorage.removeItem("user");
 };
 
+const dashboardSummary = () => {
+    return api.get(API_URL + "dashboard-summary");
+}
 
 
 
 const AdministratorService = {
     login,
-    logout
+    logout,
+    dashboardSummary
 }
 
 export default AdministratorService;
