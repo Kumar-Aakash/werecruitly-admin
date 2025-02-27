@@ -67,8 +67,7 @@ const Login = () => {
                         </div>
                     </div>
                     <div className="website-form">
-                        <div className="form-wrapper">
-                            <button className="icon-button  mb-5" onClick={() => navigate('/')} ><i className="fa fa-arrow-left"></i></button>
+                        <div className="form-wrapper">                          
                             <h2 className="main-title text-center mb-5">Login</h2>
                             <Formik
                                 initialValues={{
@@ -129,10 +128,7 @@ const Login = () => {
                                                     <span className="spinner-border spinner-border-sm"></span>
                                                 )}
                                                 <span>Sign In</span>
-                                            </button>
-                                            <Link to={"/forgot-password"} className="nav-link w-25" style={{ marginLeft: 'auto' }}>
-                                                Lost password?
-                                            </Link>
+                                            </button>                                           
                                         </div>
                                         <p><i className="fa fa-lock" aria-hidden="true"></i> Secured Server</p>
                                     </Form>
