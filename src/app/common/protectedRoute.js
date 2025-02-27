@@ -2,7 +2,7 @@ import React from 'react';
 import { Route, Outlet, Navigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from "react-redux";
 
-const ProtectedRoute = ({ children, roles, }) => {
+const ProtectedRoute = ({ children }) => {
     const location = useLocation();
     const { isLoggedIn, user: currentUser } = useSelector((state) => state.auth);
 
@@ -11,10 +11,6 @@ const ProtectedRoute = ({ children, roles, }) => {
 
     if (!isLoggedIn) {
         return <Navigate to={`/login${returnUrl}`} />;
-    }
-
-    if (isLoggedIn && roles && !roles.filter(role => role.includes(currentUser.user.role)).length > 0) {
-        return <Navigate to='/' />;
     }
 
     return children;

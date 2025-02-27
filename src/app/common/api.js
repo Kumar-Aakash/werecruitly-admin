@@ -24,7 +24,7 @@ api.interceptors.request.use(
 
 async function refreshAccessToken() {
     const refreshToken = `${JSON.parse(secureLocalStorage.getItem("user")).refreshToken}`;
-    const response = await axios.post(process.env.REACT_APP_API_URL + '/api/v1/auth/' + 'refresh-token', { refreshToken });
+    const response = await axios.post(process.env.REACT_APP_API_URL + '/api/v1/administrator/' + 'refresh-token', { refreshToken });
     secureLocalStorage.setItem("user", JSON.stringify(response.data.Data));
     return response.data.Data.token;
 }

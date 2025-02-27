@@ -9,16 +9,14 @@ import { Notifications as PushNotifications } from 'react-push-notification';
 import addNotification from 'react-push-notification';
 import LoadingBar from 'react-top-loading-bar'
 import { clearMessage, setMessage } from './app/slices/message';
-import {
-  
-} from "./app/slices/user";
+
 
 import ProtectedRoute from './app/common/protectedRoute';
 
 
 import Login from "./app/pages/login/login";
-
-
+import Dashboard from './app/pages/dashboard/dashboard';
+import PageNotFound from './app/pages/pageNotFound/pageNotFound';
 
 
 Moment.globalFormat = 'MMM D YYYY';
@@ -89,6 +87,23 @@ function App() {
             <Routes>
               <Route path="*" element={<PageNotFound />} />
               <Route path="/not-found" element={<PageNotFound />} />
+
+              {
+                (!isLoggedIn) && (<>
+                  <Route path="/login" element={<Login />} />
+                </>)
+              }
+
+              <Route path="/" element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>} />
+
+              <Route path="/dashboard" element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>} />
+
 
             </Routes>
           </Router>

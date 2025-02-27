@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import messageReducer from './slices/message';
 import authReducer from './slices/auth';
-import userReducer from './slices/user';
+import administratorReducer from './slices/administrator';
 import loaderReducer from './slices/loader';
 
 
@@ -9,7 +9,7 @@ import loaderReducer from './slices/loader';
 const reducer = {
     message: messageReducer,
     auth: authReducer,
-    user: userReducer,
+    administrator: administratorReducer,
     loader: loaderReducer,
 };
 

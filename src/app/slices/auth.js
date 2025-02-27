@@ -3,7 +3,7 @@ import { setMessage } from "./message";
 import { setProgress } from "./loader";
 import secureLocalStorage from "react-secure-storage";
 
-import AuthService from "../services/auth.service";
+import AdministratorService from "../services/administrator.service";
 
 
 
@@ -12,7 +12,7 @@ export const login = createAsyncThunk(
     async ({ username, password }, thunkAPI) => {
         try {
             thunkAPI.dispatch(setProgress(50));
-            const data = await AuthService.login(username, password);
+            const data = await AdministratorService.login(username, password);
             thunkAPI.dispatch(setProgress(100));
             return { user: data };
         } catch (error) {
@@ -27,7 +27,7 @@ export const login = createAsyncThunk(
 export const logout = createAsyncThunk(
     "auth/logout",
     async () => {
-        await AuthService.logout();
+        await AdministratorService.logout();
     }
 );
 
