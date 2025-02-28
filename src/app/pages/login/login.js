@@ -61,7 +61,7 @@ const Login = () => {
                                 <div className="about-text">
                                     <h3 className="large-text">Recruitly</h3></div>
                                 <div className="about-image">
-                                    <img className="img-fluid rounded-3" src="images/about-img.jpg" alt="About Image" />
+                                    <img className="img-fluid rounded-3" src="images/about-img.png" alt="About Image" />
                                 </div>
                             </div>
                         </div>
