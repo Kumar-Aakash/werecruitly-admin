@@ -44,6 +44,15 @@ const getContactUsMessages = (term, page, pageSize) => {
     return api.get(API_URL + "contact-us/" + page + "/" + pageSize + "/" + term);
 }
 
+const changePassword = (oldPassword, newPassword) => {
+    return api
+        .post(API_URL + "change-password", {
+            oldPassword,
+            newPassword,
+        });
+};
+
+
 
 const AdministratorService = {
     login,
@@ -52,7 +61,8 @@ const AdministratorService = {
     getApplicants,
     getRecruiters,
     getUser,
-    getContactUsMessages
+    getContactUsMessages,
+    changePassword
 }
 
 export default AdministratorService;

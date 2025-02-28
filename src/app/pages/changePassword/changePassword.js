@@ -6,7 +6,7 @@ import * as Yup from "yup";
 import classes from "./changePassword.module.css";
 import EventBus from "../../common/eventBus";
 import {
-    dashboardSummary
+    changePassword
 } from "../../slices/administrator";
 import { InfinitySpin } from 'react-loader-spinner';
 import Header from '../../components/header/header';
@@ -27,12 +27,11 @@ const ChangePassword = () => {
 
         setLoading(true);
 
-
+        dispatch(changePassword({ oldPassword: oldPassword, newPassword: newPassword }))
 
         setLoading(false)
 
     }, [])
-
 
 
     return (
