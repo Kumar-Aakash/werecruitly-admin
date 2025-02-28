@@ -52,6 +52,8 @@ const Header = () => {
                                         (isLoggedIn)
                                         && (<ul className="navbar-nav justify-content-end flex-grow-1">
                                             <li className="nav-item"><Link className="nav-link" to={'/dashboard'}>Dashboard</Link></li>
+                                            <li className="nav-item"><Link className="nav-link" to={'/candidates'}>Candidates</Link></li>
+                                            <li className="nav-item"><Link className="nav-link" to={'/recruiters'}>Recruiters</Link></li>
                                         </ul>)
                                     }
 

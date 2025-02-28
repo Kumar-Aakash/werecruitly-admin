@@ -23,11 +23,45 @@ export const dashboardSummary = createAsyncThunk(
     }
 );
 
+export const getApplicants = createAsyncThunk(
+    "auth/getApplicants",
+    async ({ term, page, pageSize }, thunkAPI) => {
+        try {
+            thunkAPI.dispatch(setProgress(50));
+            const response = await AdministratorService.getApplicants(term, page, pageSize);
+            thunkAPI.dispatch(setProgress(100));
+            return (response && response.data && response.data.response_body);
+        } catch (error) {
+            const message = (error.response && error.response.data && error.response.data.response_message) || error.message || error.toString();
+            thunkAPI.dispatch(setProgress(100));
+            thunkAPI.dispatch(setMessage({ message: message, type: 'error' }));
+            return thunkAPI.rejectWithValue(message);
+        }
+    }
+);
 
+export const getRecruiters = createAsyncThunk(
+    "auth/getRecruiters",
+    async ({ term, page, pageSize }, thunkAPI) => {
+        try {
+            thunkAPI.dispatch(setProgress(50));
+            const response = await AdministratorService.getRecruiters(term, page, pageSize);
+            thunkAPI.dispatch(setProgress(100));
+            return (response && response.data && response.data.response_body);
+        } catch (error) {
+            const message = (error.response && error.response.data && error.response.data.response_message) || error.message || error.toString();
+            thunkAPI.dispatch(setProgress(100));
+            thunkAPI.dispatch(setMessage({ message: message, type: 'error' }));
+            return thunkAPI.rejectWithValue(message);
+        }
+    }
+);
 
 
 const initialState = {
-    summary: {}
+    summary: {},
+    applicants: {},
+    recruiters: {}
 }
 
 
@@ -42,6 +76,18 @@ const administratorSlice = createSlice({
             })
             .addCase(dashboardSummary.fulfilled, (state, action) => {
                 state.summary = action.payload;
+            })
+            .addCase(getApplicants.rejected, (state, action) => {
+
+            })
+            .addCase(getApplicants.fulfilled, (state, action) => {
+                state.applicants = action.payload;
+            })
+            .addCase(getRecruiters.rejected, (state, action) => {
+
+            })
+            .addCase(getRecruiters.fulfilled, (state, action) => {
+                state.recruiters = action.payload;
             })
 
     }

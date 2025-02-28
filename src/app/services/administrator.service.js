@@ -28,12 +28,21 @@ const dashboardSummary = () => {
     return api.get(API_URL + "dashboard-summary");
 }
 
+const getApplicants = (term, page, pageSize) => {
+    return api.get(API_URL + "applicants/" + page + "/" + pageSize + "/" + term);
+}
+
+const getRecruiters = (term, page, pageSize) => {
+    return api.get(API_URL + "recruiters/" + page + "/" + pageSize + "/" + term);
+}
 
 
 const AdministratorService = {
     login,
     logout,
-    dashboardSummary
+    dashboardSummary,
+    getApplicants,
+    getRecruiters
 }
 
 export default AdministratorService;

@@ -55,6 +55,7 @@ const Dashboard = () => {
                                     <div className="col-lg-8">
                                         <div className="services-main services-style-1">
                                             <div className="services-inner">
+                                                <h4 className="services-title">Dashboard</h4>
 
                                                 {
                                                     (summary) &&
