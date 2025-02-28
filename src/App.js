@@ -124,7 +124,7 @@ function App() {
                   <UserDetails />
                 </ProtectedRoute>} />
 
-              <Route path="/contact-us" element={
+              <Route path="/enquiry" element={
                 <ProtectedRoute>
                   <ContactUs />
                 </ProtectedRoute>} />

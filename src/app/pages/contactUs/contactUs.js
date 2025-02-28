@@ -116,7 +116,7 @@ const ContactUs = () => {
                                     <div className="col-lg-12">
                                         <div className="services-main services-style-1">
                                             <div className="services-inner" style={{ minHeight: '85vh' }}>
-                                                <h4 className="services-title">Contact Us Messages</h4>
+                                                <h4 className="services-title">Enquiry Messages</h4>
                                                 <div className="dataTables_wrapper no-footer">
                                                     <br></br>
                                                     <br></br>
