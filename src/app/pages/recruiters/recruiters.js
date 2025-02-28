@@ -9,7 +9,7 @@ import {
 import { InfinitySpin } from 'react-loader-spinner';
 import Header from '../../components/header/header';
 import DataTable from "react-data-table-component";
-
+import moment from "moment";
 
 const Recruiters = () => {
     const dispatch = useDispatch();
@@ -87,14 +87,10 @@ const Recruiters = () => {
                 name: "Subscription Status",
                 selector: row => row.SubscriptionsUser.map((item) => item.status) || "",
                 sortable: true
-            },
-            {
-                name: "Active",
-                cell: row => row.status == 1 ? <span className="label label-sm label-success"> Yes </span> : <span className="label label-sm label-success"> No </span>
-            },
+            },            
             {
                 name: "Created Date",
-                selector: row => row.createdAt,
+                selector: row => row.createdAt ? moment(row.createdAt).format("dddd, Do MMM YYYY, h:mm:ss A") : "",
                 sortable: true
             }
 

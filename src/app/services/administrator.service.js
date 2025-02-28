@@ -40,6 +40,9 @@ const getUser = (id) => {
     return api.get(API_URL + "user/" + id);
 }
 
+const getContactUsMessages = (term, page, pageSize) => {
+    return api.get(API_URL + "contact-us/" + page + "/" + pageSize + "/" + term);
+}
 
 
 const AdministratorService = {
@@ -48,7 +51,8 @@ const AdministratorService = {
     dashboardSummary,
     getApplicants,
     getRecruiters,
-    getUser
+    getUser,
+    getContactUsMessages
 }
 
 export default AdministratorService;

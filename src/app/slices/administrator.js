@@ -74,12 +74,31 @@ export const getUser = createAsyncThunk(
     }
 );
 
+export const getContactUsMessages = createAsyncThunk(
+    "auth/getContactUsMessages",
+    async ({ term, page, pageSize }, thunkAPI) => {
+        try {
+            thunkAPI.dispatch(setProgress(50));
+            const response = await AdministratorService.getContactUsMessages(term, page, pageSize);
+            thunkAPI.dispatch(setProgress(100));
+            return (response && response.data && response.data.response_body);
+        } catch (error) {
+            const message = (error.response && error.response.data && error.response.data.response_message) || error.message || error.toString();
+            thunkAPI.dispatch(setProgress(100));
+            thunkAPI.dispatch(setMessage({ message: message, type: 'error' }));
+            return thunkAPI.rejectWithValue(message);
+        }
+    }
+);
+
+
 
 const initialState = {
     summary: {},
     applicants: {},
     recruiters: {},
-    userDetails: {}
+    userDetails: {},
+    contactUsMessage: {}
 }
 
 
@@ -112,6 +131,12 @@ const administratorSlice = createSlice({
             })
             .addCase(getUser.fulfilled, (state, action) => {
                 state.userDetails = action.payload;
+            })
+            .addCase(getContactUsMessages.rejected, (state, action) => {
+
+            })
+            .addCase(getContactUsMessages.fulfilled, (state, action) => {
+                state.contactUsMessage = action.payload;
             })
 
     }

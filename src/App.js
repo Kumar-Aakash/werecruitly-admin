@@ -19,6 +19,7 @@ import Dashboard from './app/pages/dashboard/dashboard';
 import Applicants from './app/pages/applicants/applicants';
 import Recruiters from './app/pages/recruiters/recruiters';
 import UserDetails from './app/pages/userDetails/userDetails';
+import ContactUs from './app/pages/contactUs/contactUs';
 import PageNotFound from './app/pages/pageNotFound/pageNotFound';
 
 
@@ -120,6 +121,11 @@ function App() {
               <Route path="/user/:id" element={
                 <ProtectedRoute>
                   <UserDetails />
+                </ProtectedRoute>} />
+
+              <Route path="/contact-us" element={
+                <ProtectedRoute>
+                  <ContactUs />
                 </ProtectedRoute>} />
 
             </Routes>

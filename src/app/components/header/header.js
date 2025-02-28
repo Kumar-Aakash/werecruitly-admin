@@ -54,6 +54,7 @@ const Header = () => {
                                             <li className="nav-item"><Link className="nav-link" to={'/dashboard'}>Dashboard</Link></li>
                                             <li className="nav-item"><Link className="nav-link" to={'/candidates'}>Candidates</Link></li>
                                             <li className="nav-item"><Link className="nav-link" to={'/recruiters'}>Recruiters</Link></li>
+                                            <li className="nav-item"><Link className="nav-link" to={'/contact-us'}>Contact Us</Link></li>
                                         </ul>)
                                     }
 
