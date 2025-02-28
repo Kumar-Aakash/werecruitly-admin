@@ -36,13 +36,19 @@ const getRecruiters = (term, page, pageSize) => {
     return api.get(API_URL + "recruiters/" + page + "/" + pageSize + "/" + term);
 }
 
+const getUser = (id) => {
+    return api.get(API_URL + "user/" + id);
+}
+
+
 
 const AdministratorService = {
     login,
     logout,
     dashboardSummary,
     getApplicants,
-    getRecruiters
+    getRecruiters,
+    getUser
 }
 
 export default AdministratorService;

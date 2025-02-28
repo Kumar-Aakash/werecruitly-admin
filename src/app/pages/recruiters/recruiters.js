@@ -57,7 +57,7 @@ const Recruiters = () => {
 
     const handleEdit = useCallback(
         row => async () => {
-            navigate(`/users/${row.id}`);
+            navigate(`/user/${row.id}`);
         }, []
     )
 
@@ -75,7 +75,7 @@ const Recruiters = () => {
             },
             {
                 name: "Username",
-                cell: (row) => (<Link to={`/users/${row.id}`} >{row.username}</Link>),
+                cell: (row) => (<Link to={`/user/${row.id}`} >{row.username}</Link>),
                 ignoreRowClick: true,
             },
             {

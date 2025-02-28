@@ -18,6 +18,7 @@ import Login from "./app/pages/login/login";
 import Dashboard from './app/pages/dashboard/dashboard';
 import Applicants from './app/pages/applicants/applicants';
 import Recruiters from './app/pages/recruiters/recruiters';
+import UserDetails from './app/pages/userDetails/userDetails';
 import PageNotFound from './app/pages/pageNotFound/pageNotFound';
 
 
@@ -114,6 +115,11 @@ function App() {
               <Route path="/recruiters" element={
                 <ProtectedRoute>
                   <Recruiters />
+                </ProtectedRoute>} />
+
+              <Route path="/user/:id" element={
+                <ProtectedRoute>
+                  <UserDetails />
                 </ProtectedRoute>} />
 
             </Routes>
