@@ -96,13 +96,8 @@ const Recruiters = () => {
                 name: "Created Date",
                 selector: row => row.createdAt,
                 sortable: true
-            },
-            {
-                cell: row => <button onClick={handleEdit(row)} className="btn btn-sm blue"><i className="fa fa-edit"></i></button>
-            },
-            {
-                cell: row => <button onClick={handleDelete(row)} className="btn btn-sm red"><i className="fa fa-trash-o" aria-hidden="true"></i></button>
             }
+
         ],
         [handleDelete, handleEdit]
     );

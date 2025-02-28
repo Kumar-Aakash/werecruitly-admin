@@ -36,7 +36,7 @@ const Header = () => {
             <div className="header-inner">
                 <div className={isLoggedIn ? 'container' : ''}>
                     <nav className="navbar navbar-expand-lg" aria-label="Offcanvas navbar large" style={isLoggedIn ? {} : { paddingLeft: '100px' }}>
-                        <div className="site-logo"><Link to={'/'}><img src="images/logo.png" alt="Recruitly Logo" /></Link></div>
+                        <div className="site-logo"><Link to={'/'}><img src="/images/logo.png" alt="Recruitly Logo" /></Link></div>
                         <div className="site-menu">
                             <button className="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu" aria-label="Toggle navigation">
                                 <span className="navbar-toggler-icon"></span>
@@ -66,7 +66,7 @@ const Header = () => {
                                 <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                                     <li className="nav-item dropdown">
                                         <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                            <img src="images/administrator.png" width="40" height="40" className="rounded-circle" style={{ border: '3px solid 	#D3D3D3' }} />
+                                            <img src="/images/administrator.png" width="40" height="40" className="rounded-circle" style={{ border: '3px solid 	#D3D3D3' }} />
                                             &nbsp;{currentUser?.user?.username}
                                         </a>
                                         <ul className="dropdown-menu">
