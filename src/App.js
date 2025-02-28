@@ -20,6 +20,7 @@ import Applicants from './app/pages/applicants/applicants';
 import Recruiters from './app/pages/recruiters/recruiters';
 import UserDetails from './app/pages/userDetails/userDetails';
 import ContactUs from './app/pages/contactUs/contactUs';
+import ChangePassword from './app/pages/changePassword/changePassword';
 import PageNotFound from './app/pages/pageNotFound/pageNotFound';
 
 
@@ -126,6 +127,11 @@ function App() {
               <Route path="/contact-us" element={
                 <ProtectedRoute>
                   <ContactUs />
+                </ProtectedRoute>} />
+
+              <Route path="/change-password" element={
+                <ProtectedRoute>
+                  <ChangePassword />
                 </ProtectedRoute>} />
 
             </Routes>

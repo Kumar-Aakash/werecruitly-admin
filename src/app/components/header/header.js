@@ -71,7 +71,7 @@ const Header = () => {
                                             &nbsp;{currentUser?.user?.username}
                                         </a>
                                         <ul className="dropdown-menu">
-                                            <li><Link className="dropdown-item" to={`/account`}>Change Password</Link></li>
+                                            <li><Link className="dropdown-item" to={`/change-password`}>Change Password</Link></li>
                                             <li><hr className="dropdown-divider" /></li>
                                             <li><a className="dropdown-item" href="#" onClick={logOut}>Sign Out</a></li>
                                         </ul>
