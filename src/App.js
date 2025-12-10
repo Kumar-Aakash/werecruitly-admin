@@ -16,12 +16,14 @@ import ProtectedRoute from './app/common/protectedRoute';
 
 import Login from "./app/pages/login/login";
 import Dashboard from './app/pages/dashboard/dashboard';
-import Applicants from './app/pages/applicants/applicants';
-import Recruiters from './app/pages/recruiters/recruiters';
+import Users from './app/pages/users/users';
 import UserDetails from './app/pages/userDetails/userDetails';
 import ContactUs from './app/pages/contactUs/contactUs';
 import ChangePassword from './app/pages/changePassword/changePassword';
 import PageNotFound from './app/pages/pageNotFound/pageNotFound';
+import CreateSupport from './app/pages/supports/createSupport';
+import SupportSession from './app/pages/supportSession/supportSession';
+import SupportSessionMessages from './app/pages/supportSession/supportSessionMessages';
 
 
 Moment.globalFormat = 'MMM D YYYY';
@@ -109,14 +111,9 @@ function App() {
                   <Dashboard />
                 </ProtectedRoute>} />
 
-              <Route path="/candidates" element={
+              <Route path="/users/:role" element={
                 <ProtectedRoute>
-                  <Applicants />
-                </ProtectedRoute>} />
-
-              <Route path="/recruiters" element={
-                <ProtectedRoute>
-                  <Recruiters />
+                  <Users />
                 </ProtectedRoute>} />
 
               <Route path="/user/:id" element={
@@ -132,6 +129,21 @@ function App() {
               <Route path="/change-password" element={
                 <ProtectedRoute>
                   <ChangePassword />
+                </ProtectedRoute>} />
+
+              <Route path="/create-support" element={
+                <ProtectedRoute>
+                  <CreateSupport />
+                </ProtectedRoute>} />
+
+              <Route path="/support-sessions" element={
+                <ProtectedRoute>
+                  <SupportSession />
+                </ProtectedRoute>} />
+
+              <Route path="/support-session/:sessionId" element={
+                <ProtectedRoute>
+                  <SupportSessionMessages />
                 </ProtectedRoute>} />
 
             </Routes>

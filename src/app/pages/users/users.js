@@ -1,30 +1,31 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
-import { Navigate, useNavigate, Link, useLocation, useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, Link, useLocation, useSearchParams, useParams } from "react-router-dom";
 import { useDispatch, useSelector, connect } from "react-redux";
-import classes from "./applicants.module.css";
+import classes from "./users.module.css";
 import EventBus from "../../common/eventBus";
 import {
-    getApplicants
+    getUserList
 } from "../../slices/administrator";
 import { InfinitySpin } from 'react-loader-spinner';
 import Header from '../../components/header/header';
 import DataTable from "react-data-table-component";
 import moment from "moment";
 
-const Applicants = () => {
+const Users = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const location = useLocation();
     const [loading, setLoading] = useState(false);
+    const { role } = useParams();
     const { isLoggedIn, user: currentUser } = useSelector((state) => state.auth);
-    const { applicants } = useSelector((state) => state.administrator);
+    const { users } = useSelector((state) => state.administrator);
 
 
     useEffect(() => {
         if (isLoggedIn) {
-            dispatch(getApplicants({ term: '', page: 1, pageSize: 10 }))
+            dispatch(getUserList({ role, term: '', page: 1, pageSize: 10 }))
         }
-    }, [isLoggedIn]);
+    }, [isLoggedIn, role]);
 
 
     const removeItem = (array, item) => {
@@ -36,7 +37,7 @@ const Applicants = () => {
 
     const fetchUsers = async (page, size = 10) => {
         setLoading(true);
-        dispatch(getApplicants({ term: '', page: page, pageSize: size }));
+        dispatch(getUserList({ role, term: '', page: page, pageSize: size }));
         setLoading(false);
     };
 
@@ -52,7 +53,7 @@ const Applicants = () => {
         row => async () => {
 
         },
-        [applicants.page, applicants.pageSize, applicants.total]
+        [users.page, users.pageSize, users.total]
     );
 
     const handleEdit = useCallback(
@@ -60,6 +61,7 @@ const Applicants = () => {
             navigate(`/user/${row.id}`);
         }, []
     )
+    console.log('role', role);
 
     const columns = useMemo(
         () => [
@@ -85,7 +87,7 @@ const Applicants = () => {
             },
             {
                 name: "Subscription Status",
-                selector: row => row.SubscriptionsUser.map((item) => item.status) || "",
+                selector: row => row.SubscriptionsUser ? row.SubscriptionsUser.map((item) => item.status) || "" : "",
                 sortable: true
             },            
             {
@@ -97,6 +99,7 @@ const Applicants = () => {
         ],
         [handleDelete, handleEdit]
     );
+    const headerTitle = role == 2 ? "Candidates" : ( role == 3 ? "Recruiters" : ( role == 4 ? "Supports" : "Users"));
 
 
     return (
@@ -126,7 +129,18 @@ const Applicants = () => {
                                     <div className="col-lg-12">
                                         <div className="services-main services-style-1">
                                             <div className="services-inner" style={{ minHeight: '85vh' }}>
-                                                <h4 className="services-title">Candidates</h4>
+                                                <div className="d-flex justify-content-between">
+                                                    <h4 className="services-title">{headerTitle}</h4>
+                                                    {role === '4' && (
+                                                        <>
+                                                            <button className="btn btn-primary" style={{ marginLeft: 'auto' }} onClick={() => navigate(`/create-support`)}>Create {headerTitle.slice(0, -1)}</button>
+                                                            <button className="btn btn-primary" style={{ marginLeft: '10px' }} onClick={() => navigate(`/support-sessions`)}>All Sessions</button>
+                                                        </>
+                                                    )
+                                                    }
+                                                    
+                                                </div>
+                                                
                                                 <div className="dataTables_wrapper no-footer">
                                                     <br></br>
                                                     <br></br>
@@ -135,12 +149,12 @@ const Applicants = () => {
                                                         <DataTable
                                                             title=""
                                                             columns={columns}
-                                                            data={applicants.items}
+                                                            data={users.items}
                                                             progressPending={loading}
                                                             pagination
                                                             paginationServer
-                                                            paginationTotalRows={applicants.total}
-                                                            paginationDefaultPage={applicants.page}
+                                                            paginationTotalRows={users.total}
+                                                            paginationDefaultPage={users.page}
                                                             onChangeRowsPerPage={handlePerRowsChange}
                                                             onChangePage={handlePageChange}
                                                             selectableRows
@@ -163,4 +177,4 @@ const Applicants = () => {
 
 }
 
-export default Applicants
+export default Users

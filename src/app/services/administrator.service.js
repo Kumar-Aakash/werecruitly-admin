@@ -1,4 +1,3 @@
-import axios from 'axios';
 import api from '../common/api';
 import secureLocalStorage from "react-secure-storage";
 
@@ -28,12 +27,8 @@ const dashboardSummary = () => {
     return api.get(API_URL + "dashboard-summary");
 }
 
-const getApplicants = (term, page, pageSize) => {
-    return api.get(API_URL + "applicants/" + page + "/" + pageSize + "/" + term);
-}
-
-const getRecruiters = (term, page, pageSize) => {
-    return api.get(API_URL + "recruiters/" + page + "/" + pageSize + "/" + term);
+const getUserList = (role, term, page, pageSize) => {
+    return api.get(API_URL + "user-list/" + role +"/"+ page + "/" + pageSize + "/" + term);
 }
 
 const getUser = (id) => {
@@ -52,17 +47,44 @@ const changePassword = (oldPassword, newPassword) => {
         });
 };
 
+const createSupport = (supportData) => {
+    return api.post(API_URL + "register", supportData);
+}
 
+const getSupportSessions = () => {
+    return api.get(API_URL + "support-sessions");
+}
+
+const getSupportSessionMessages = (sessionId) => {
+    return api.get(API_URL + "support-session-messages/" + sessionId);
+}
+
+const validateUsername = (username) => {
+    return api.get(API_URL + "validate-username/" + username);
+};
+
+const validateEmail = (email) => {
+    return api.get(API_URL + "validate-email/" + email);
+};
+
+const validatePhone = (phone) => {
+    return api.get(API_URL + "validate-phone/" + encodeURIComponent(phone));
+};
 
 const AdministratorService = {
     login,
     logout,
     dashboardSummary,
-    getApplicants,
-    getRecruiters,
+    getUserList,
     getUser,
     getContactUsMessages,
-    changePassword
+    changePassword,
+    createSupport,
+    getSupportSessions,
+    getSupportSessionMessages,
+    validateUsername,
+    validateEmail,
+    validatePhone
 }
 
 export default AdministratorService;
